@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dense Crowd Counting System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>Crowd<span class="highlight">Sight</span></h1>
+      <p>Estimate crowd density in festivals, concerts, and public spaces.</p>
+    </header>
+
+    <main class="main-content">
+      <div class="upload-section">
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-content">
+            <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p>Drag & Drop your image here</p>
+            <span class="or-text">or</span>
+            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+            <input type="file" id="file-input" accept="image/*" hidden />
+          </div>
+        </div>
+      </div>
+
+      <div class="results-section hidden" id="results-section">
+        <div class="stats-panel">
+          <div class="stat-card">
+            <h3>Estimated Crowd Size</h3>
+            <div class="count-display" id="crowd-count">0</div>
+          </div>
+        </div>
+
+        <div class="images-panel">
+          <div class="image-wrapper">
+            <h4>Original Image</h4>
+            <img id="original-image" src="" alt="Original" />
+          </div>
+          <div class="image-wrapper">
+            <h4>Generated Density Map</h4>
+            <img id="heatmap-image" src="" alt="Heatmap" />
+          </div>
+        </div>
+        
+        <button class="btn btn-secondary" id="reset-btn">Analyze Another Image</button>
+      </div>
+
+      <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Analyzing density map...</p>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
